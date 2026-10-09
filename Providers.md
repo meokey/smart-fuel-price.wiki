@@ -1,0 +1,36 @@
+# Providers
+
+All data sources are **read-only** — the integration only fetches prices,
+never submits anything back.
+
+| Provider | What it gives you | Coverage |
+|---|---|---|
+| **Gas Wizard** (Affordable Energy) | Daily forecast: today's price + tomorrow's predicted price | `toronto`, `mississauga`, `vancouver`, `calgary`, `ottawa`, `montreal` |
+| **CityNews** | Daily price-change forecast from CityNews articles | `toronto`, `ottawa`, `kitchener` |
+| **GasBuddy** | Live per-station prices, per fuel grade | Any station ID GasBuddy knows |
+
+## Units
+
+Everything is in **cents per litre (¢/L)** — the number on Canadian pumps.
+GasBuddy's API already reports ¢/L, so the value is passed through raw;
+the `¢/L` unit label carries the meaning.
+
+## Finding a GasBuddy station ID
+
+1. Open https://www.gasbuddy.com/gaspricemap
+2. Click a station's price bubble, then through to its page
+3. The ID is the number at the end of the URL
+   (`.../station/205748` → `205748`)
+
+Enter one or more IDs comma-separated, pick fuel grades (Regular, Midgrade,
+Premium, Diesel) — one sensor per (station, grade).
+
+## Refresh behaviour
+
+- Forecast providers poll every 4 h (cache threshold 240 min default);
+  GasBuddy every 30 min.
+- Failed fetch + cached data → GasBuddy keeps showing the last known value
+  with `stale: True`; forecast providers show `unknown` (never stale forecasts).
+- Rate limiting (HTTP 429 / 403) is tracked separately from generic failures;
+  the Update status sensor suggests raising the cache threshold when
+  automatic polls get throttled.

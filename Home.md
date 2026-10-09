@@ -5,8 +5,13 @@ Welcome! This wiki holds the detailed documentation for the
 integration — Canadian fuel price forecasts (Gas Wizard, CityNews) and live
 per-station prices (GasBuddy).
 
-Start with the [[Installation]] guide, then [[Configuration]].
-Stuck? See [[Troubleshooting]] and the [[FAQ]].
+- [[Installation]] — HACS (custom repository) or manual install
+- [[Configuration]] — config flow, options flow, cache threshold
+- [[Providers]] — data sources, city coverage, units
+- [[Troubleshooting]] — common problems and fixes
+- [[FAQ]] — questions from real users
+
+Elsewhere:
 
 - Project README: https://github.com/meokey/smart-fuel-price
 - Bug reports & feature requests: https://github.com/meokey/smart-fuel-price/issues
