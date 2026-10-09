@@ -4,5 +4,6 @@
 - [[Installation]]
 - [[Configuration]]
 - [[Providers]]
+- [[Developing a new provider]]
 - [[Troubleshooting]]
 - [[FAQ]]
