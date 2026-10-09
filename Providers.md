@@ -6,7 +6,11 @@ never submits anything back.
 | Provider | What it gives you | Coverage |
 |---|---|---|
 | **Gas Wizard** (Affordable Energy) | Daily forecast: today's price + tomorrow's predicted price | `toronto`, `mississauga`, `vancouver`, `calgary`, `ottawa`, `montreal` |
-| **CityNews** | Daily price-change forecast from CityNews articles | `toronto`, `ottawa`, `kitchener` |
+| **CityNews** | Daily price-change forecast from CityNews articles; Calgary reports the current average price via a GasBuddy widget | `toronto`, `ottawa`, `kitchener`, `calgary` |
+
+> The CityNews city list is verified at install/upgrade time: cities whose
+> site has no gas-prices page (e.g. Edmonton, Vancouver, Montreal, Halifax,
+> Winnipeg as of Oct 2026) are automatically excluded from the dropdown.
 | **GasBuddy** | Live per-station prices, per fuel grade | Any station ID GasBuddy knows |
 
 ## Units
