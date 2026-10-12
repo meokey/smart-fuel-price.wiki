@@ -20,6 +20,14 @@ never submits anything back.
 > its page ever gains data, or gaswizard.ca adds new cities, they appear on
 > their own after a reinstall or upgrade. No need to file an issue asking
 > for a city to be added.
+>
+> **Request politeness:** the integration only ever *reads* from sources.
+> The city list is cached for a week, so sitemap + verification requests run
+> rarely; only not-yet-verified cities are probed (usually just Burnaby --
+> a single request), sharing one connection with a 1-second gap between
+> probes. Price fetches are cached (15 minutes by default, adjustable per
+> entry), a manual refresh fetches once per provider, and a failed fetch is
+> not retried for 60 seconds.
 | **GasBuddy** | Live per-station prices, per fuel grade | Any station ID GasBuddy knows |
 
 ## Units
