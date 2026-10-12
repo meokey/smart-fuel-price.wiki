@@ -3,7 +3,7 @@
 Three ready-to-paste Lovelace cards for Smart Fuel Price, inspired by the
 [gasbuddy-card](https://github.com/firstof9/gasbuddy-card) design
 (header + price tiles + trend sparkline). Replace the example entity IDs
-with yours — find them under **Developer Tools → States** (they look like
+with yours — find them under **☰ → Settings → Tools → States** (they look like
 `sensor.smart_fuel_price_gta_tomorrow_s_forecast`).
 
 The examples below use a Gas Wizard GTA device:
@@ -23,26 +23,30 @@ Big, glanceable: should you fill up today? Requires
 type: custom:mushroom-template-card
 entity: binary_sensor.smart_fuel_price_gta_buy_now
 primary: >-
-  {% if is_state('binary_sensor.smart_fuel_price_gta_buy_now', 'on') %}
+  {% if is_state(entity, 'on') %}
     ⛽ Fill up TODAY
-  {% elif is_state('binary_sensor.smart_fuel_price_gta_buy_now', 'off') %}
+  {% elif is_state(entity, 'off') %}
     ⏳ Wait for tomorrow
   {% else %}
     ❓ No forecast data
   {% endif %}
 secondary: >-
-  {% set d = state_attr('binary_sensor.smart_fuel_price_gta_buy_now', 'price_delta') %}
+  {% set d = state_attr(entity, 'price_delta') %}
   {% if d is not none %}
     Tomorrow {{ '+' if d > 0 else '' }}{{ d }}¢/L
   {% endif %}
 icon: mdi:fuel
 icon_color: >-
-  {% if is_state('binary_sensor.smart_fuel_price_gta_buy_now', 'on') %} red
-  {% elif is_state('binary_sensor.smart_fuel_price_gta_buy_now', 'off') %} green
+  {% if is_state(entity, 'on') %} red
+  {% elif is_state(entity, 'off') %} green
   {% else %} grey {% endif %}
 tap_action:
   action: more-info
 ```
+
+The templates use the `entity` variable (the card's own `entity:` field),
+so the sensor name appears only once — and in the visual editor that field
+is a dropdown, so you can pick the sensor graphically instead of typing it.
 
 ## 2. Price detail (markdown)
 
