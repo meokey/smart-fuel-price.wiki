@@ -5,6 +5,7 @@
 - [[Configuration]]
 - [[Providers]]
 - [[Developing a new provider]]
+- [[Architecture]]
 - [[Dashboard cards]]
 - [[Troubleshooting]]
 - [[FAQ]]
